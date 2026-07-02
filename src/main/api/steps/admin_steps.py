@@ -25,11 +25,12 @@ class AdminSteps(BaseSteps):
         return response
 
     def create_user_invalid(self, create_user_request: CreateUserRequest):
-        CrudRequester(
+        response = CrudRequester(
             RequestSpecs.auth_headers(username="admin", password="123456"),
             Endpoint.ADMIN_CREATE_USER,
             ResponseSpecs.request_bad()
         ).post(create_user_request)
+        return response
 
 
 
