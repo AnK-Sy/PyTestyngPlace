@@ -1,0 +1,8 @@
+from src.main.api_tests.models.base_model import BaseModel
+
+
+
+class TransferAccountRequest(BaseModel):
+    fromAccountId: int
+    toAccountId: int
+    amount: float
